@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>للعيادات والمراكز الطبية | Ahmed Elbehary</title>
+<meta name="description" content="صفحات حجز وفيديوهات بالذكاء الاصطناعي وأتمتة متابعة للعيادات والمراكز الطبية. جرّب نموذج الحجز من موبايلك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* نفس ألوان البورتفوليو */
+  :root{
+    --bg-page:#091114; --bg-surface:#0F1A1F; --bg-card:#132127; --bg-card-hover:#182931;
+    --border:rgba(255,255,255,.08); --border-gold:rgba(217,164,65,.32);
+    --gold:#D9A441; --gold-soft:rgba(217,164,65,.14); --gold-light:#F0C674;
+    --text-primary:#F3F6F8; --text-secondary:#A9B8C0; --text-muted:#768892;
+    --success:#34D399; --danger:#F27C6B;
+    --radius-lg:18px; --radius-md:12px; --radius-sm:8px;
+    --shadow:0 18px 45px rgba(0,0,0,.38); --max-w:1080px;
+    --font:"Noto Naskh Arabic","Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--bg-page);color:var(--text-primary);font:400 17px/1.8 var(--font);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;line-height:1.35;font-weight:700}
+  a{color:inherit}
+  button{font-family:var(--font)}
+  :focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;border-radius:6px}
+  .num{font-family:"Inter",sans-serif;font-feature-settings:"tnum"}
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(9,17,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .brand{font:600 16px "Inter",sans-serif;text-decoration:none;direction:ltr}
+  .topbar nav a{font-size:15px;color:var(--text-secondary);text-decoration:none;margin-inline-start:20px}
+  .topbar nav a:hover{color:var(--text-primary)}
+  @media(max-width:560px){.topbar nav a:not(:last-child){display:none}}
+
+  .demo-note{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--gold-light);background:var(--gold-soft);border:1px solid var(--border-gold);border-radius:999px;padding:3px 14px}
+  .demo-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+  /* الهيرو */
+  .hero{display:grid;gap:36px;padding:44px 0 72px}
+  @media(min-width:960px){.hero{grid-template-columns:1fr 460px;gap:56px;align-items:start;padding:64px 0 96px}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero>*{min-width:0}
+  .app,.docs,.doc{min-width:0}
+  .hero h1{font-size:clamp(30px,5vw,48px);margin:18px 0 0}
+  .hero .lead{font-size:19px;color:var(--text-secondary);max-width:36ch;margin:16px 0 26px}
+  .facts{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+  .facts li{display:flex;gap:12px;align-items:baseline;color:var(--text-secondary)}
+  .facts li b{color:var(--text-primary);font-weight:600}
+  .facts li::before{content:"";flex:0 0 8px;height:8px;border-radius:2px;background:var(--gold);transform:translateY(-2px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px var(--font);border-radius:999px;padding:12px 24px;border:1px solid var(--gold);background:var(--gold);color:var(--bg-page);text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--gold-light);border-color:var(--gold-light)}
+  .btn.ghost{background:transparent;color:var(--text-primary);border-color:var(--border-gold)}
+  .btn.ghost:hover{background:var(--gold-soft)}
+  .btn[disabled]{opacity:.35;cursor:not-allowed}
+
+  /* ===== تطبيق الحجز ===== */
+  .app{background:var(--bg-surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+  .app-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border)}
+  .clinic-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--gold-light),var(--gold));display:grid;place-items:center;flex:0 0 auto}
+  .app-head h2{font-size:18px}
+  .app-head small{display:block;font-size:13px;color:var(--text-muted)}
+  .open-now{margin-inline-start:auto;font-size:12.5px;color:var(--success);background:rgba(52,211,153,.1);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .app-body{padding:6px 20px 0}
+  .grp{padding:14px 0;border-bottom:1px solid var(--border)}
+  .grp:last-child{border-bottom:none}
+  .grp-t{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--text-secondary);margin-bottom:10px}
+  .grp-t b{color:var(--text-primary);font-weight:600;font-size:15px}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius-md);padding:4px;gap:4px}
+  .seg button{border:none;background:none;color:var(--text-secondary);font-size:15px;font-weight:500;padding:8px;border-radius:9px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--bg-card-hover);color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--border-gold)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);border-radius:999px;padding:6px 14px;font-size:14.5px;cursor:pointer;white-space:nowrap}
+  .chip small{color:var(--text-muted);font-family:"Inter";font-size:12px;margin-inline-start:4px}
+  .chip:hover{background:var(--bg-card-hover)}
+  .chip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft);color:var(--gold-light)}
+
+  .docs{display:grid;gap:8px}
+  .doc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--border);background:var(--bg-card);border-radius:var(--radius-md);padding:10px 12px;cursor:pointer;color:var(--text-primary)}
+  .doc:hover{background:var(--bg-card-hover)}
+  .doc[aria-pressed="true"]{border-color:var(--gold)}
+  .ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--bg-page);flex:0 0 auto}
+  .doc .who{flex:1;min-width:0;line-height:1.5}
+  .doc .who b{display:block;font-weight:600;font-size:15.5px}
+  .doc .who span{font-size:13px;color:var(--text-muted)}
+  .doc .next{font-size:12.5px;color:var(--text-secondary);text-align:end;line-height:1.4}
+  .doc .next b{display:block;color:var(--gold-light);font-family:"Inter";font-weight:600;font-size:14px}
+  .tick{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);flex:0 0 auto}
+  .doc[aria-pressed="true"] .tick{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%23091114' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+  .days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+  .day{border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);border-radius:var(--radius-md);padding:6px 0;cursor:pointer;line-height:1.35;font-size:12.5px}
+  .day b{display:block;font:600 17px "Inter",sans-serif;color:var(--text-primary)}
+  .day[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg-page)}
+  .day[aria-pressed="true"] b{color:var(--bg-page)}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .slot{border:1px solid var(--border);background:transparent;color:var(--text-primary);border-radius:var(--radius-sm);padding:7px 0;font:500 14px "Inter",sans-serif;cursor:pointer}
+  .slot:hover:not(:disabled){border-color:var(--border-gold)}
+  .slot:disabled{color:var(--text-muted);opacity:.45;text-decoration:line-through;cursor:not-allowed}
+  .slot[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-light)}
+  .period{grid-column:1/-1;font-size:12.5px;color:var(--text-muted);margin-top:4px}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fld input{width:100%;font:400 15.5px var(--font);color:var(--text-primary);background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px}
+  .fld input::placeholder{color:var(--text-muted)}
+  .fld input:focus{outline:none;border-color:var(--gold)}
+  .fld input[aria-invalid="true"]{border-color:var(--danger)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:var(--text-secondary);margin-top:10px;cursor:pointer}
+  .consent input{margin-top:3px;width:17px;height:17px;accent-color:var(--gold);flex:0 0 auto}
+  .err{color:var(--danger);font-size:13px;min-height:0;margin-top:6px}
+
+  .app-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--bg-card);border-top:1px solid var(--border)}
+  .app-foot .sum{flex:1;min-width:0;font-size:13px;color:var(--text-secondary);line-height:1.5}
+  .app-foot .sum b{display:block;color:var(--text-primary);font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* التأكيد */
+  .done{padding:26px 20px 22px;text-align:center}
+  .done .ok{width:56px;height:56px;border-radius:50%;background:rgba(52,211,153,.12);display:grid;place-items:center;margin:0 auto 12px}
+  .done h3{font-size:22px}
+  .done p{color:var(--text-secondary);font-size:14.5px;margin:6px 0 0}
+  .ticket{margin:20px 0 16px;background:var(--bg-card);border:1px solid var(--border-gold);border-radius:var(--radius-lg);text-align:start;overflow:hidden}
+  .ticket .tt{display:flex;justify-content:space-between;align-items:center;background:var(--gold-soft);padding:12px 16px;font-size:14px;color:var(--gold-light)}
+  .ticket .tt b{font:700 18px "Inter",sans-serif;letter-spacing:1px}
+  .ticket dl{margin:0;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px}
+  .ticket dt{color:var(--text-muted)} .ticket dd{margin:0;font-weight:600}
+  .done .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .pop{animation:pop .35s ease-out}
+  @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+
+  .under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .under p{margin:0;font-size:13px;color:var(--text-muted)}
+
+  /* لوحة الاستقبال */
+  .desk{display:none;margin-top:14px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px}
+  .desk.show{display:block}
+  .desk h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
+  .desk h3 small{font-size:13px;font-weight:400;color:var(--text-muted)}
+  .bk{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--border)}
+  .bk:first-of-type{border-top:none}
+  .bk.new{background:linear-gradient(270deg,transparent,var(--gold-soft));margin:0 -18px;padding-inline:18px}
+  .bk .r1{display:flex;justify-content:space-between;font-weight:600}
+  .bk .r2{font-size:13px;color:var(--text-muted)}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .acts button{font-size:12.5px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);border-radius:999px;padding:2px 12px;cursor:pointer}
+  .acts button[aria-pressed="true"]{background:var(--text-primary);color:var(--bg-page);border-color:var(--text-primary)}
+  .link{background:none;border:none;color:var(--text-secondary);font-size:13.5px;text-decoration:underline;cursor:pointer;padding:6px 0}
+  .link:hover{color:var(--text-primary)}
+
+  /* باقي الصفحة */
+  section.block{padding:72px 0;border-top:1px solid var(--border)}
+  section.block h2{font-size:clamp(26px,3.6vw,34px)}
+  section.block .sub{color:var(--text-secondary);max-width:60ch;margin:10px 0 0}
+  .services{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:800px){.services{grid-template-columns:repeat(3,1fr)}}
+  .svc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px}
+  .svc h3{font-size:20px;margin-bottom:8px}
+  .svc p{margin:0;color:var(--text-secondary);font-size:16px}
+  .svc .solves{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:14px;color:var(--gold-light)}
+  .privacy{display:grid;gap:24px;margin-top:28px}
+  @media(min-width:800px){.privacy{grid-template-columns:1.1fr .9fr}}
+  .privacy blockquote{margin:0;font-size:clamp(20px,2.4vw,24px);line-height:1.7;font-weight:600;padding-inline-start:18px;border-inline-start:3px solid var(--gold)}
+  .privacy ul{margin:0;padding-inline-start:20px;color:var(--text-secondary)}
+  .privacy li{margin-bottom:8px}
+  .pk{display:grid;gap:12px;margin-top:28px}
+  @media(min-width:800px){.pk{grid-template-columns:repeat(4,1fr)}}
+  .pk div{border:1px solid var(--border);border-radius:var(--radius-md);padding:18px}
+  .pk h3{font-size:17px;margin-bottom:6px}
+  .pk p{margin:0;font-size:15px;color:var(--text-secondary)}
+  .pk-note{font-size:14px;color:var(--text-muted);margin-top:14px}
+  .cta{background:var(--bg-card);border:1px solid var(--border-gold);border-radius:var(--radius-lg);padding:36px 28px;margin:72px 0 40px;display:grid;gap:18px}
+  @media(min-width:800px){.cta{grid-template-columns:1fr auto;align-items:center;padding:44px}}
+  .cta h2{font-size:clamp(24px,3vw,30px)}
+  .cta p{margin:6px 0 0;color:var(--text-secondary)}
+  footer{padding:0 0 100px;font-size:14px;color:var(--text-muted)}
+  .wa-float{position:fixed;inset-inline-start:16px;bottom:16px;z-index:20;background:var(--gold);color:var(--bg-page);border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:var(--shadow)}
+  .wa-float:hover{background:var(--gold-light)}
+  .wa-float{transition:opacity .2s ease,transform .2s ease}
+  .wa-float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+  @media(max-width:520px){.fields{grid-template-columns:1fr}.app-body{padding:4px 16px 0}.app-head,.app-foot{padding-inline:16px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="/">Ahmed Elbehary</a>
+  <nav aria-label="روابط الصفحة">
+    <a href="#services">الخدمات</a>
+    <a href="#privacy">البيانات</a>
+    <a href="#packages">الباقات</a>
+    <a href="/">باقي شغلي</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <span class="demo-note">للعيادات والمراكز الطبية</span>
+      <h1 id="h1">المريض يحجز من موبايله في دقيقة، والاستقبال يرتاح من التليفون</h1>
+      <p class="lead">بعمل للعيادات صفحات حجز، وفيديوهات شرح بالذكاء الاصطناعي، وأتمتة تتابع مع المريض بعد الزيارة.</p>
+      <ul class="facts">
+        <li><span><b>حجز لكل الفروع</b> في صفحة واحدة بالعربي</span></li>
+        <li><span><b>تذكير قبل الميعاد</b> يقلل غياب المرضى</span></li>
+        <li><span><b>من غير تشخيصات</b> ولا ملفات طبية</span></li>
+      </ul>
+      <a class="btn ghost wa-link" href="https://wa.me/201003206898?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A8%D8%A7%D8%B3%D9%85%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%86%D8%A7." target="_blank" rel="noopener">عايز نموذج باسم عيادتي</a>
+    </div>
+
+    <div id="demo">
+      <div class="app" aria-label="نموذج حجز تجريبي لعيادة أسنان">
+        <div class="app-head">
+          <div class="clinic-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.6 4.4 2.3 7.6.5 2.4 1 5.9 2.6 5.9 1.6 0 1.6-4.5 4.1-4.5s2.5 4.5 4.1 4.5c1.6 0 2.1-3.5 2.6-5.9.7-3.2 2.3-4.6 2.3-7.6C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3Z" fill="#091114"/></svg></div>
+          <div><h2>عيادة مِسك للأسنان</h2><small>نموذج تجريبي · بيانات وهمية</small></div>
+          <span class="open-now">مفتوح النهارده</span>
+        </div>
+        <div id="appMain"></div>
+      </div>
+      <div class="under">
+        <p>جرّب احجز، وبعدين شوف الحجز وصل للاستقبال إزاي.</p>
+        <button class="btn ghost" id="deskBtn" aria-expanded="false" aria-controls="desk" style="padding:8px 18px;font-size:14.5px">لوحة الاستقبال</button>
+      </div>
+      <div class="desk" id="desk" aria-label="لوحة الاستقبال التجريبية">
+        <h3>حجوزات العيادة <small id="deskCount"></small></h3>
+        <div id="deskList"></div>
+        <button class="link" id="resetBtn">امسح الحجوزات التجريبية</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services" aria-labelledby="h-svc">
+    <h2 id="h-svc">تلات حاجات بعملها للمراكز الطبية</h2>
+    <div class="services">
+      <div class="svc"><h3>صفحة حجز</h3><p>المريض يختار الفرع والخدمة والدكتور والميعاد، والحجز يوصل للاستقبال مترتب، والمريض يوصله تذكير.</p><span class="solves">بدل الحجز بالتليفون والفورم اللي مستني رد</span></div>
+      <div class="svc"><h3>فيديو شرح بالذكاء الاصطناعي</h3><p>30 لـ 60 ثانية بالعربي: أول زيارة هتبقى إزاي، أو تحضير لتحليل، أو تعريف بخدمة. والطبيب بيراجعه قبل النشر.</p><span class="solves">المريض الجديد يطمن قبل ما يتصل</span></div>
+      <div class="svc"><h3>أتمتة متابعة المرضى</h3><p>كل حجز يتسجل، والمريض يوصله تذكير قبل الميعاد، ورسالة بعد الزيارة فيها طلب تقييم.</p><span class="solves">متابعة منتظمة من غير ما الاستقبال يفتكر</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="privacy" aria-labelledby="h-pr">
+    <h2 id="h-pr">بيانات المرضى</h2>
+    <div class="privacy">
+      <blockquote>بيانات المرضى بتفضل في حساب العيادة. أنظمتي للمواعيد والتواصل بس، من غير تشخيصات أو ملفات طبية، وفي موافقة واضحة بالعربي في كل فورم.</blockquote>
+      <ul>
+        <li>الفورم بيطلب الاسم والتليفون والميعاد بس.</li>
+        <li>أي فيديو أو صورة مفيهاش مرضى حقيقيين، ومن غير وعود علاج.</li>
+        <li>الطبيب المسؤول بيوافق كتابة على أي محتوى قبل ما يتنشر.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="packages" aria-labelledby="h-pk">
+    <h2 id="h-pk">الباقات</h2>
+    <p class="sub">السعر بيتحدد حسب بلدك وعدد الفروع، ابعتلي على واتساب وأبعتلك الباقة المناسبة.</p>
+    <div class="pk">
+      <div><h3>فيديو قصير</h3><p>فيديو بالذكاء الاصطناعي من 30 لـ 60 ثانية بالعربي</p></div>
+      <div><h3>أتمتة متابعة</h3><p>تسجيل الحجز، تذكير قبل الميعاد، رسالة بعد الزيارة وطلب تقييم</p></div>
+      <div><h3>صفحة حجز</h3><p>حجز بالفروع والخدمات، لوحة للاستقبال، تذكير للمريض</p></div>
+      <div><h3>نظام كامل</h3><p>الحجز ولوحة الإدارة والمتابعة وتقارير بسيطة للمدير</p></div>
+    </div>
+    <p class="pk-note">تكاليف التشغيل زي الدومين والاستضافة ورسايل واتساب الرسمية بتتدفع من حساب العيادة.</p>
+  </section>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <div>
+      <h2 id="h-cta">عايز نموذج باسم عيادتك؟</h2>
+      <p>ابعتلي اسم العيادة وفروعها، وأعملك نموذج مجاني تجربه من موبايلك قبل أي اتفاق.</p>
+    </div>
+    <a class="btn wa-link" href="https://wa.me/201003206898?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A8%D8%A7%D8%B3%D9%85%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%86%D8%A7." target="_blank" rel="noopener">كلمني على واتساب</a>
+  </section>
+</main>
+<footer>Ahmed Elbehary · <a href="/">باقي شغلي</a></footer>
+</div>
+
+<a class="wa-float wa-link" href="https://wa.me/201003206898?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A8%D8%A7%D8%B3%D9%85%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%86%D8%A7." target="_blank" rel="noopener">واتساب</a>
+
+<script>
+const WA_NUMBER = "201003206898";
+const WA_TEXT = "أهلا أحمد، شفت نموذج الحجز للعيادات وعايز نموذج باسم عيادتنا.";
+document.querySelectorAll(".wa-link").forEach(a=>{a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(WA_TEXT);});
+
+/* ===== بيانات العيادة الوهمية ===== */
+const CLINIC={
+  branches:[{id:"zayed",name:"الشيخ زايد"},{id:"nasr",name:"مدينة نصر"}],
+  services:[{id:"check",name:"كشف وتنظيف",mins:30},{id:"filling",name:"حشو",mins:45},{id:"root",name:"حشو عصب",mins:60},{id:"ortho",name:"استشارة تقويم",mins:30},{id:"whiten",name:"تبييض",mins:60}],
+  doctors:[
+    {id:"sara",name:"د. سارة منير",role:"علاج تحفظي وتجميل",branches:["zayed","nasr"],ini:"س",bg:"#F0C674"},
+    {id:"karim",name:"د. كريم عادل",role:"علاج جذور",branches:["zayed"],ini:"ك",bg:"#8FD3C1"},
+    {id:"laila",name:"د. ليلى حسن",role:"تقويم أسنان",branches:["nasr"],ini:"ل",bg:"#C9B6F2"},
+    {id:"omar",name:"د. عمر فؤاد",role:"زراعة وتركيبات",branches:["nasr"],ini:"ع",bg:"#F2A98F"}
+  ],
+  am:["10:00","10:30","11:00","11:30","12:00","12:30"], pm:["17:00","17:30","18:00","18:30","19:00","19:30"]
+};
+const TIMES=[...CLINIC.am,...CLINIC.pm];
+let memory=[];
+const KEY="misk-demo-bookings";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return memory}},set(v){memory=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+
+const fmtWd=new Intl.DateTimeFormat("ar-EG",{weekday:"short"});
+const fmtLong=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long"});
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=v=>{const[y,m,d]=v.split("-").map(Number);return new Date(y,m-1,d)};
+function nextDays(n){const o=[],d=new Date();d.setHours(0,0,0,0);while(o.length<n){d.setDate(d.getDate()+1);if(d.getDay()!==5)o.push(new Date(d))}return o}
+const DAYS=nextDays(6).map(iso);
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function isTaken(date,doc,t){
+  if(store.get().some(b=>b.date===date&&b.doctor===doc&&b.time===t&&b.status!=="cancelled"))return true;
+  return hash(date+doc+t)%3===0;
+}
+function firstFree(doc){for(const d of DAYS)for(const t of TIMES)if(!isTaken(d,doc,t))return{d,t};return null}
+const byId=(a,id)=>a.find(x=>x.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dayShort=v=>{const d=parse(v);const tom=DAYS[0]===v&&(parse(v)-new Date(new Date().setHours(0,0,0,0)))===864e5;return tom?"بكره":fmtWd.format(d)};
+
+let st={branch:"zayed",service:"check",doctor:null,date:DAYS[0],time:null,name:"",phone:"",ok:false,done:null};
+const docsFor=()=>CLINIC.doctors.filter(d=>d.branches.includes(st.branch));
+if(!st.doctor)st.doctor=docsFor()[0].id;
+
+const main=document.getElementById("appMain");
+
+function render(){
+  if(st.done){renderDone();return}
+  const docs=docsFor();
+  main.innerHTML=`
+  <div class="app-body">
+    <div class="grp"><div class="grp-t"><b>الفرع</b></div>
+      <div class="seg" role="group" aria-label="الفرع">${CLINIC.branches.map(b=>`<button data-branch="${b.id}" aria-pressed="${st.branch===b.id}">${b.name}</button>`).join("")}</div>
+    </div>
+    <div class="grp"><div class="grp-t"><b>الخدمة</b></div>
+      <div class="chips" role="group" aria-label="الخدمة">${CLINIC.services.map(s=>`<button class="chip" data-service="${s.id}" aria-pressed="${st.service===s.id}">${s.name}<small>${s.mins}د</small></button>`).join("")}</div>
+    </div>
+    <div class="grp"><div class="grp-t"><b>الدكتور</b><span>${docs.length} متاحين في الفرع ده</span></div>
+      <div class="docs" role="group" aria-label="الدكتور">${docs.map(d=>{const f=firstFree(d.id);return`
+        <button class="doc" data-doctor="${d.id}" aria-pressed="${st.doctor===d.id}">
+          <span class="ava" style="background:${d.bg}" aria-hidden="true">${d.ini}</span>
+          <span class="who"><b>${d.name}</b><span>${d.role}</span></span>
+          <span class="next">أقرب ميعاد<b>${f?dayShort(f.d)+" "+f.t:"—"}</b></span>
+          <span class="tick" aria-hidden="true"></span>
+        </button>`}).join("")}</div>
+    </div>
+    <div class="grp"><div class="grp-t"><b>الميعاد</b><span>الجمعة إجازة</span></div>
+      <div class="days" role="group" aria-label="اليوم">${DAYS.map(v=>{const d=parse(v);return`<button class="day" data-day="${v}" aria-pressed="${st.date===v}" aria-label="${fmtLong.format(d)}">${dayShort(v)}<b>${d.getDate()}</b></button>`}).join("")}</div>
+      <div class="slots" role="group" aria-label="الساعة">
+        <span class="period">الصبح</span>${CLINIC.am.map(slot).join("")}
+        <span class="period">بالليل</span>${CLINIC.pm.map(slot).join("")}
+      </div>
+    </div>
+    <div class="grp"><div class="grp-t"><b>بياناتك</b></div>
+      <div class="fields">
+        <div class="fld"><label class="sr" for="nm">الاسم</label><input id="nm" placeholder="الاسم" autocomplete="name" value="${esc(st.name)}"></div>
+        <div class="fld"><label class="sr" for="ph">رقم الموبايل</label><input id="ph" class="num" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="${esc(st.phone)}" style="text-align:right"></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="ok" ${st.ok?"checked":""}><span>موافق إن العيادة تستخدم اسمي ورقمي للتواصل بخصوص الميعاد بس.</span></label>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+  </div>
+  <div class="app-foot">
+    <div class="sum">${st.time?`<b>${esc(byId(CLINIC.doctors,st.doctor).name)} · ${dayShort(st.date)} ${st.time}</b>${esc(byId(CLINIC.services,st.service).name)} · فرع ${esc(byId(CLINIC.branches,st.branch).name)}`:`<b>اختار الساعة</b>وبعدين اكتب اسمك ورقمك`}</div>
+    <button class="btn" id="confirm" ${st.time?"":"disabled"}>أكّد الحجز</button>
+  </div>`;
+}
+function slot(t){const tk=isTaken(st.date,st.doctor,t);return`<button class="slot" data-time="${t}" ${tk?`disabled aria-label="${t} محجوز"`:""} aria-pressed="${st.time===t}">${t}</button>`}
+
+function renderDone(){
+  const b=st.done;
+  main.innerHTML=`<div class="done pop">
+    <div class="ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#34D399" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 tabindex="-1" id="doneT">الحجز اتأكد</h3>
+    <p>في النظام الحقيقي بيوصلك تأكيد دلوقتي، وتذكير قبل الميعاد بيوم على واتساب أو الإيميل.</p>
+    <div class="ticket">
+      <div class="tt"><span>رقم الحجز</span><b>${b.code}</b></div>
+      <dl>
+        <dt>الميعاد</dt><dd>${esc(fmtLong.format(parse(b.date)))}، <span class="num">${b.time}</span></dd>
+        <dt>الدكتور</dt><dd>${esc(byId(CLINIC.doctors,b.doctor).name)}</dd>
+        <dt>الخدمة</dt><dd>${esc(byId(CLINIC.services,b.service).name)}</dd>
+        <dt>الفرع</dt><dd>${esc(byId(CLINIC.branches,b.branch).name)}</dd>
+      </dl>
+    </div>
+    <div class="row"><button class="btn" id="seeDesk">شوفه عند الاستقبال</button><button class="btn ghost" id="again">احجز ميعاد تاني</button></div>
+  </div>`;
+  document.getElementById("doneT").focus({preventScroll:true});
+}
+
+main.addEventListener("input",e=>{if(e.target.id==="nm")st.name=e.target.value;if(e.target.id==="ph")st.phone=e.target.value;});
+main.addEventListener("change",e=>{if(e.target.id==="ok")st.ok=e.target.checked;});
+main.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  const d=t.dataset;
+  if(d.branch){st.branch=d.branch;if(!docsFor().some(x=>x.id===st.doctor))st.doctor=docsFor()[0].id;st.time=null}
+  else if(d.service){st.service=d.service}
+  else if(d.doctor){st.doctor=d.doctor;st.time=null}
+  else if(d.day){st.date=d.day;st.time=null}
+  else if(d.time){st.time=d.time}
+  else if(t.id==="confirm"){confirmBooking();return}
+  else if(t.id==="again"){st.done=null;st.time=null}
+  else if(t.id==="seeDesk"){openDesk(true);return}
+  else return;
+  const y=window.scrollY;render();window.scrollTo(0,y);
+  const same=main.querySelector(`[data-${Object.keys(d)[0]}="${Object.values(d)[0]}"]`);if(same)same.focus({preventScroll:true});
+});
+
+function confirmBooking(){
+  const name=st.name.trim(),phone=st.phone.replace(/[\s-]/g,"");
+  const nm=document.getElementById("nm"),ph=document.getElementById("ph"),err=document.getElementById("err");
+  const probs=[];
+  nm.setAttribute("aria-invalid",name.length<2);ph.setAttribute("aria-invalid",!/^01[0125]\d{8}$/.test(phone));
+  if(name.length<2)probs.push("اكتب اسمك");
+  if(!/^01[0125]\d{8}$/.test(phone))probs.push("اكتب رقم موبايل مصري من 11 رقم يبدأ بـ 01");
+  if(!st.ok)probs.push("علّم على الموافقة");
+  if(probs.length){err.textContent=probs.join("، ")+".";(name.length<2?nm:ph).focus();return}
+  if(isTaken(st.date,st.doctor,st.time)){st.time=null;render();return}
+  const b={code:"MS-"+(1000+Math.floor(Math.random()*9000)),branch:st.branch,service:st.service,doctor:st.doctor,date:st.date,time:st.time,name,phone,status:"booked",fresh:true};
+  const all=store.get().map(x=>({...x,fresh:false}));all.push(b);store.set(all);
+  st.done=b;render();renderDesk();
+}
+
+/* ===== لوحة الاستقبال ===== */
+const desk=document.getElementById("desk"),deskBtn=document.getElementById("deskBtn");
+const STATUS=[["booked","محجوز"],["came","حضر"],["noshow","ما حضرش"],["cancelled","اتلغى"]];
+function seed(){if(store.get().length)return;store.set([
+  {code:"MS-2041",branch:"zayed",service:"check",doctor:"sara",date:DAYS[0],time:"10:30",name:"منى إبراهيم",phone:"01000000001",status:"came"},
+  {code:"MS-2042",branch:"zayed",service:"root",doctor:"karim",date:DAYS[0],time:"12:00",name:"يوسف طارق",phone:"01100000002",status:"booked"},
+  {code:"MS-2043",branch:"nasr",service:"ortho",doctor:"laila",date:DAYS[1],time:"18:00",name:"هدى سامي",phone:"01200000003",status:"booked"}])}
+function renderDesk(){
+  const all=store.get().slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  document.getElementById("deskCount").textContent=all.length+" حجز";
+  document.getElementById("deskList").innerHTML=all.map(b=>`
+    <div class="bk ${b.fresh?"new":""}">
+      <div class="r1"><span>${esc(b.name)}</span><span class="num">${dayShort(b.date)} ${b.time}</span></div>
+      <div class="r2">${esc(byId(CLINIC.services,b.service).name)} · ${esc(byId(CLINIC.doctors,b.doctor).name)} · ${esc(byId(CLINIC.branches,b.branch).name)}</div>
+      <div class="acts" role="group" aria-label="حالة ${esc(b.code)}">${STATUS.map(([k,l])=>`<button data-code="${b.code}" data-st="${k}" aria-pressed="${b.status===k}">${l}</button>`).join("")}</div>
+    </div>`).join("")||`<p style="color:var(--text-muted);font-size:14px">مفيش حجوزات. احجز ميعاد وهيظهر هنا.</p>`;
+}
+document.getElementById("deskList").addEventListener("click",e=>{const t=e.target.closest("button[data-st]");if(!t)return;const all=store.get();const b=all.find(x=>x.code===t.dataset.code);if(b){b.status=t.dataset.st;store.set(all);renderDesk()}});
+function openDesk(force){const show=force||!desk.classList.contains("show");desk.classList.toggle("show",show);deskBtn.setAttribute("aria-expanded",show);if(show){renderDesk();desk.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+deskBtn.addEventListener("click",()=>openDesk(false));
+document.getElementById("resetBtn").addEventListener("click",()=>{store.set([]);seed();renderDesk();render()});
+
+seed();render();
+/* زرار الواتساب العائم يختفي وهو فوق نموذج الحجز عشان مايغطيش الأزرار */
+(function(){const f=document.querySelector(".wa-float"),d=document.getElementById("demo");if(!f||!d||!("IntersectionObserver" in window))return;new IntersectionObserver(es=>{f.classList.toggle("hide",es[0].isIntersecting&&window.innerWidth<960)},{rootMargin:"-80px 0px -80px 0px"}).observe(d)})();
+</script>
+</body>
+</html>
